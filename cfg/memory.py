@@ -623,49 +623,49 @@ devices = [
                     RomRegion( name="gang200", file="gang200", dst=0xF0000000, size=0x1000000, module="DryOS/Data" ) # 64MB
                 ),
                 romcpy = RegionList(
-                    ByteMappedRegion( src=0xe12c4294, dst=    0x4000, size=   0x23028, module="DryOS", name="ram_code1"),
-                    ByteMappedRegion( src=0xe12e72bc, dst= 0x223b000, size=   0xDA4B0, module="DryOS", name="ram_code2"),
-                    ByteMappedRegion( src=0xe13c176c, dst=0xdf002800, size=     0xb20, module="DryOS", name="TCM")
+                    ByteMappedRegion( src=0xe13400fc, dst=0x00004000, size=0x27820, module="DryOS", name="ram_code1"),
+                    ByteMappedRegion( src=0xe136791c, dst=0x0223b000, size=0xdeb1c, module="DryOS", name="ram_code2"),
+                    ByteMappedRegion( src=0xe1446438, dst=0xdf002800, size=0xba0, module="DryOS", name="TCM")
                 ),
-                subregions = RegionList(
-                    # Most of evprocs are registered in e01ad324() late in _init_task_2()
-                    SubRegion( dst=0xe0000000,   size=0x40000, acl="r-x-", module="Bootloader", name="boot1",      comment="Bootloader" ),
-                    SubRegion( dst=0xe0040000, size=0x1680000, acl="r-x-", module="DryOS",      name="DryOS_code", comment="via CheckSumOfProgramArea" ),
-                    # e16c0000 - seems unused, no xrefs, 0xFF all the way
-                    SubRegion( dst=0xe1710000, size=  0x10000, acl="r---", module="DryOS/Data", name="TuneMap",    comment="via CheckSumOfTuneDataMap" ),
-                    SubRegion( dst=0xe1720000, size= 0x460000, acl="r---", module="DryOS/Data", name="Tune2a",     comment="via CheckSumOfTuneData2" ),
-                    # e1b80000 - seems unused, no xrefs, 0xFF all the way
-                    SubRegion( dst=0xe1bd0000, size=  0x10000, acl="r---", module="DryOS/Data", name="Tune4",      comment="via CheckSumOfTuneData4" ),
-                    SubRegion( dst=0xe1be0000, size=  0x80000, acl="r---", module="DryOS/Data", name="Ring",       comment="via CheckSumOfRingData" ),
-                    SubRegion( dst=0xe1c60000, size= 0x1c0000, acl="r---", module="DryOS/Data", name="Fix",        comment="via CheckSumOfFixData" ),
-                    # e1e20000 - seems unused, no xrefs, 0xFF all the way
-                    # e1ec0000 - some data until e1dbf308, no xrefs
-                    # e1dbf308 - seems unused, no xrefs, 0xFF all the way
-                    SubRegion( dst=0xe1e70000, size=  0x40000, acl="r---", module="DryOS/Data", name="Debug1",     comment="via SaveDebug1ToFileROM" ),
-                    SubRegion( dst=0xe1eb0000, size=  0x40000, acl="r---", module="DryOS/Data", name="Debug2",     comment="via SaveDebug2ToFileROM" ),
-                    # e1ef0000 - some data until e1f347a8, just start address xref'd in function called from USBDS
-                    # e1f347a8 - seems unused, no xrefs, 0xFF all the way
-                    SubRegion( dst=0xe1f50000, size=  0xa0000, acl="r---", module="DryOS/Data", name="Camif",      comment="via CheckSumOfCamif" ),
-                    # e1ff0000 - seems unused, no xrefs, 0xFF all the way
-                    # e1ff8000 - bootflags
-                    # e1ff9000 - WRITEADJUSTMENTDATATOFROM
-                    # e1ffa000 - starts with version from FACT_ICUVersionCheck
-                    # e1ffb000 - xref'd in FROMUTIL, AA55AA55 signature
-                    # e1ffb100, size = 0x140 - DRAM Param settings
-                    # e1ffb240 - seems unused, no xrefs, 0xFF all the way
-                    SubRegion( dst=0xe1ffc000, size=   0x2000, acl="r---", module="DryOS/Data", name="Service",    comment="via SaveServiceToFile" ),
-                    SubRegion( dst=0xe1ffe000, size=   0x2000, acl="r---", module="DryOS/Data", name="Error",      comment="via SaveErrorToFile" ),
-                    # ROM1
-                    SubRegion( dst=0xf0040000, size= 0x180000, acl="r---", module="DryOS/Data", name="Tune2b",     comment="via CheckSumOfTuneData2" ),
-                    # f01c0000 - seems unused, no xrefs, 0xFF all the way
-                    SubRegion( dst=0xf04c0000, size= 0x340000, acl="r---", module="DryOS/Data", name="Tune",       comment="via CheckSumOfTuneData" ),
-                    SubRegion( dst=0xf0800000, size= 0x1c0000, acl="r---", module="DryOS/Data", name="Tune3",      comment="via SaveTune3ToFile" ),
-                    SubRegion( dst=0xf09c0000, size=  0xc0000, acl="r---", module="DryOS/Data", name="Rasen",      comment="via CheckSumOfRasenData" ),
-                    SubRegion( dst=0xf0a80000, size=  0x40000, acl="r---", module="DryOS/Data", name="Lens",       comment="via CheckSumOfLensData" ),
-                    SubRegion( dst=0xf0ac0000, size=  0x40000, acl="r---", module="DryOS/Data", name="Lens2",      comment="via CheckSumOfLensData2" ),
-                    SubRegion( dst=0xf0b00000, size=  0x40000, acl="r---", module="DryOS/Data", name="CigData",    comment="via fn with string CIG_DATA_ADDR" ),
-                    SubRegion( dst=0xf0b40000, size= 0x800000, acl="r---", module="DryOS/Data", name="GUI",        comment="via CheckSumOfGUIResource")
-                ),
+                #subregions = RegionList(
+                #    # Most of evprocs are registered in e01ad324() late in _init_task_2()
+                #    SubRegion( dst=0xe0000000,   size=0x40000, acl="r-x-", module="Bootloader", name="boot1",      comment="Bootloader" ),
+                #    SubRegion( dst=0xe0040000, size=0x1680000, acl="r-x-", module="DryOS",      name="DryOS_code", comment="via CheckSumOfProgramArea" ),
+                #    # e16c0000 - seems unused, no xrefs, 0xFF all the way
+                #    SubRegion( dst=0xe1710000, size=  0x10000, acl="r---", module="DryOS/Data", name="TuneMap",    comment="via CheckSumOfTuneDataMap" ),
+                #    SubRegion( dst=0xe1720000, size= 0x460000, acl="r---", module="DryOS/Data", name="Tune2a",     comment="via CheckSumOfTuneData2" ),
+                #    # e1b80000 - seems unused, no xrefs, 0xFF all the way
+                #    SubRegion( dst=0xe1bd0000, size=  0x10000, acl="r---", module="DryOS/Data", name="Tune4",      comment="via CheckSumOfTuneData4" ),
+                #    SubRegion( dst=0xe1be0000, size=  0x80000, acl="r---", module="DryOS/Data", name="Ring",       comment="via CheckSumOfRingData" ),
+                #    SubRegion( dst=0xe1c60000, size= 0x1c0000, acl="r---", module="DryOS/Data", name="Fix",        comment="via CheckSumOfFixData" ),
+                #    # e1e20000 - seems unused, no xrefs, 0xFF all the way
+                #    # e1ec0000 - some data until e1dbf308, no xrefs
+                #    # e1dbf308 - seems unused, no xrefs, 0xFF all the way
+                #    SubRegion( dst=0xe1e70000, size=  0x40000, acl="r---", module="DryOS/Data", name="Debug1",     comment="via SaveDebug1ToFileROM" ),
+                #    SubRegion( dst=0xe1eb0000, size=  0x40000, acl="r---", module="DryOS/Data", name="Debug2",     comment="via SaveDebug2ToFileROM" ),
+                #    # e1ef0000 - some data until e1f347a8, just start address xref'd in function called from USBDS
+                #    # e1f347a8 - seems unused, no xrefs, 0xFF all the way
+                #    SubRegion( dst=0xe1f50000, size=  0xa0000, acl="r---", module="DryOS/Data", name="Camif",      comment="via CheckSumOfCamif" ),
+                #    # e1ff0000 - seems unused, no xrefs, 0xFF all the way
+                #    # e1ff8000 - bootflags
+                #    # e1ff9000 - WRITEADJUSTMENTDATATOFROM
+                #    # e1ffa000 - starts with version from FACT_ICUVersionCheck
+                #    # e1ffb000 - xref'd in FROMUTIL, AA55AA55 signature
+                #    # e1ffb100, size = 0x140 - DRAM Param settings
+                #    # e1ffb240 - seems unused, no xrefs, 0xFF all the way
+                #    SubRegion( dst=0xe1ffc000, size=   0x2000, acl="r---", module="DryOS/Data", name="Service",    comment="via SaveServiceToFile" ),
+                #    SubRegion( dst=0xe1ffe000, size=   0x2000, acl="r---", module="DryOS/Data", name="Error",      comment="via SaveErrorToFile" ),
+                #    # ROM1
+                #    SubRegion( dst=0xf0040000, size= 0x180000, acl="r---", module="DryOS/Data", name="Tune2b",     comment="via CheckSumOfTuneData2" ),
+                #    # f01c0000 - seems unused, no xrefs, 0xFF all the way
+                #    SubRegion( dst=0xf04c0000, size= 0x340000, acl="r---", module="DryOS/Data", name="Tune",       comment="via CheckSumOfTuneData" ),
+                #    SubRegion( dst=0xf0800000, size= 0x1c0000, acl="r---", module="DryOS/Data", name="Tune3",      comment="via SaveTune3ToFile" ),
+                #    SubRegion( dst=0xf09c0000, size=  0xc0000, acl="r---", module="DryOS/Data", name="Rasen",      comment="via CheckSumOfRasenData" ),
+                #    SubRegion( dst=0xf0a80000, size=  0x40000, acl="r---", module="DryOS/Data", name="Lens",       comment="via CheckSumOfLensData" ),
+                #    SubRegion( dst=0xf0ac0000, size=  0x40000, acl="r---", module="DryOS/Data", name="Lens2",      comment="via CheckSumOfLensData2" ),
+                #    SubRegion( dst=0xf0b00000, size=  0x40000, acl="r---", module="DryOS/Data", name="CigData",    comment="via fn with string CIG_DATA_ADDR" ),
+                #    SubRegion( dst=0xf0b40000, size= 0x800000, acl="r---", module="DryOS/Data", name="GUI",        comment="via CheckSumOfGUIResource")
+                #),
                 blobs = {
                     "ZICO": RegionList(
                         # See e008b86e, calls ZicoKick(). Xtensa blobs.
