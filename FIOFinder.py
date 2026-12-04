@@ -1,6 +1,6 @@
 # Find and mark FIO stubs
 # @category MagicLantern
-
+# @runtime Jython 
 
 from ghidra.app.decompiler import DecompileOptions
 from ghidra.app.decompiler import DecompInterface
