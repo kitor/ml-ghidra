@@ -1,5 +1,6 @@
 # Populates all StateObject state change functions and detailsgetEntryPoint()
 # @category MagicLantern
+# @runtime Jython 
 
 from mlLib.stateObjects import *
 

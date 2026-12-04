@@ -611,4 +611,67 @@ devices = [
             )
         ]
     ),
+    Device(
+        model = "R100",
+        cpu = cpus["DIGIC8"],
+        memSize = 0x80000000,   # 2GB
+        firmwares = [
+            Firmware(
+                version = "1.3.0",
+                roms = RegionList(
+                    RomRegion( name="gang100", file="gang100", dst=0xE0000000, size=0x2000000, module="DryOS" ),     # 32MB
+                    RomRegion( name="gang200", file="gang200", dst=0xF0000000, size=0x1000000, module="DryOS/Data" ) # 64MB
+                ),
+                romcpy = RegionList(
+                    ByteMappedRegion( src=0xe13400fc, dst=0x00004000, size=0x27820, module="DryOS", name="ram_code1"),
+                    ByteMappedRegion( src=0xe136791c, dst=0x0223b000, size=0xdeb1c, module="DryOS", name="ram_code2"),
+                    ByteMappedRegion( src=0xe1446438, dst=0xdf002800, size=0xba0, module="DryOS", name="TCM")
+                ),
+                blobs = {
+                    "ZICO": RegionList(
+                        # See e008b86e, calls ZicoKick(). Xtensa blobs.
+                        ByteMappedRegion( src=0xe0de4c8c, dst=0x80000000, size=   0xe7030, module="Blobs/ZICO"  ),
+                        ByteMappedRegion( src=0xe0ddf424, dst=0xbff00000, size=    0x5860, module="Blobs/ZICO"  ),
+                        ByteMappedRegion( src=0xe0dd70e4, dst=0xbff20000, size=    0x8338, module="Blobs/ZICO"  )
+                    ),
+                    "LIME": RegionList(
+                        # See e01ce6c6, via 'Async LimeLoader' string, LimeKick.c. Xtensa blobs.
+                        ByteMappedRegion( src=0xe0b50848, dst= 0x1800000, size=  0x177858, module="Blobs/LIME"  ),
+                        ByteMappedRegion( src=0xe0cc80a4, dst= 0x1bc0000, size=  0x10d2b0, module="Blobs/LIME"  )
+                    ),
+                    "SITTER": RegionList(
+                        # See e0581e26, called from SitterInit. Xtensa blobs.
+                        # I don't see destination in the code. We remove blob anyway.
+                        ByteMappedRegion( src=0xe0ecfcdc, dst=       0x0, size=   0x45530, module="Blobs/SITTER"  )
+                    ),
+                    "ARIMA": RegionList(
+                        # Via e0060568(). Function seems a dead end (not called by any code). Xtensa blobs.
+                        ByteMappedRegion( src=0xe1271fc8, dst=0x821a1000, size=   0x372E0, module="Blobs/ARIMA"  ),
+                        ByteMappedRegion( src=0xe1271e28, dst=0xbf800000, size=     0x198, module="Blobs/ARIMA"  ),
+                        # via e0005b18() CamIF_initialize(). Xtensa blobs. Exactly the same blobs as above.
+                        # Those are actually used by the camera on boot, from boot1
+                        ByteMappedRegion( src=0xe1f501d0, dst=0x821a1000, size=   0x372E0, module="Blobs/ARIMA"  ),
+                        ByteMappedRegion( src=0xe1f50030, dst=0xbf800000, size=     0x198, module="Blobs/ARIMA"  )
+                    ),
+                    "SHIRAHAMA": RegionList(
+                        # Via e008bccc(). Function seems a dead end (not called by any code). Xtensa blobs
+                        ByteMappedRegion( src=0xe12a9440, dst=0x8220d000, size=   0x1AD08, module="Blobs/SHIRAHAMA"  ),
+                        ByteMappedRegion( src=0xe12a92b0, dst=0xbf800400, size=     0x188, module="Blobs/SHIRAHAMA"  ),
+                        # via e0005b18() CamIF_initialize(). Xtensa blobs. Exactly the same blobs as above.
+                        # Those are actually used by the camera on boot, from boot1
+                        ByteMappedRegion( src=0xe1f87640, dst=0x8220d000, size=   0x1AD08, module="Blobs/SHIRAHAMA"  ),
+                        ByteMappedRegion( src=0xbf800400, dst=0xbf800400, size=     0x188, module="Blobs/SHIRAHAMA"  )
+                    ),
+                },
+                overlays = {
+                    "boot1": RegionList(
+                        # RAM code for the 1st stage bootloader
+                        ByteMappedRegion( src=0xe00088ac, dst=0xdf000000, size=     0x100, acl="rwx-", module="Bootloader", name="boot1_exception_stack", overlay=True),
+                        ByteMappedRegion( src=0xe0008420, dst=0xdf001000, size=     0x48C, acl="rwx-", module="Bootloader", name="boot1_0xdf001000", overlay=True),
+                        ByteMappedRegion( src=0xe00089c8, dst=0x40100000, size=   0x11820, acl="rwx-", module="Bootloader", name="FROMUTIL", overlay=True)
+                    )
+                }
+            )
+        ]
+    ),
 ]
