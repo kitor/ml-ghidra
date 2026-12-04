@@ -105,7 +105,10 @@ FIO_ML2 = {
     "FIO_FindNextEx"      :  "FIO_FindNextEx",
     "FIO_FindClose"       :  "FIO_FindClose"
     }
+
 # Get all *known* xrefs to DebugSTG_Printf
+# This line will fail if you haven't yet found and named 
+# the function `DebugSTG_Printf`.
 refs = getReferencesTo(toAddr("DebugSTG_Printf"))
 
 # Note: This will fail if function is not yet defined
