@@ -4,6 +4,7 @@
 # (or branch in Listing). Press a key, magic will happen.
 #
 # @category MagicLantern
+# @runtime Jython 
 
 from mlLib.stateObjects import *
 

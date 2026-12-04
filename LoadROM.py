@@ -1,5 +1,6 @@
 # Loads EOS Roms and populates memory map
 # @category MagicLantern
+# @runtime Jython 
 
 from mlLib.MemoryMap import *
 from mlLib.ProgramTree import createProgramTree
